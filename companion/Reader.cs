@@ -11,7 +11,7 @@ using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-namespace AgentWatch {
+namespace SideSignal {
     // Bind only the read operations used here. Each database is opened read-only.
     sealed class Reader : IDisposable {
         IntPtr db;

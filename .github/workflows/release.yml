@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.ref == 'refs/heads/main' && github.repository == 'JTSG1/AgentWatchCompanion'
+    if: github.ref == 'refs/heads/main' && github.repository == 'JTSG1/SideSignalCompanion'
     runs-on: windows-2022
     timeout-minutes: 15
     steps:
@@ -37,5 +37,5 @@ jobs:
         run: |
           $v = (Get-Content -Raw VERSION).Trim()
           if ($v -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version' }
-          gh release create "v$v" dist/AgentWatch.exe dist/AgentWatch-Companion-x64.msi dist/SHA256SUMS.txt --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --title "AgentWatch Companion $v" --notes-file Release.md --latest
+          gh release create "v$v" dist/SideSignal.exe dist/SideSignal-Companion-x64.msi dist/SHA256SUMS.txt --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --title "SideSignal Companion $v" --notes-file Release.md --latest
           if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }

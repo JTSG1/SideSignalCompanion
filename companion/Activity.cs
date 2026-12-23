@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 
-namespace AgentWatch {
+namespace SideSignal {
     // Reads metadata only. Never guess a schema when the installed Codex build changes.
     sealed class Entry {
         public string id, title, state;

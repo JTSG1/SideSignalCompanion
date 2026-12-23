@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Web.Script.Serialization;
 using System.Collections.Generic;
-using AgentWatch;
+using SideSignal;
 class Probe {
     [STAThread] static int Main(string[] args){
         if(args.Length==1&&args[0]=="--local-check"){
