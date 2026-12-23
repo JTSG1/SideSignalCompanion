@@ -1,0 +1,11 @@
+/build/
+/dist/
+/.tools/
+*.user
+*.suo
+*.sqlite*
+*.pfx
+*.p12
+status.json
+settings.json
+.vs/

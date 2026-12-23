@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+ <Product Id="*" Name="AgentWatch Companion" Language="1033" Version="0.9.1" Manufacturer="tesh.digital" UpgradeCode="D3689C20-A7A9-4BA1-90BE-A5B02F762618">
+  <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64" Description="AgentWatch Companion by tesh.digital"/>
+  <MajorUpgrade DowngradeErrorMessage="A newer AgentWatch Companion is already installed." Schedule="afterInstallInitialize"/>
+  <MediaTemplate EmbedCab="yes"/>
+  <Icon Id="AgentWatch.ico" SourceFile="companion\AgentWatch.ico"/>
+  <Property Id="ARPPRODUCTICON" Value="AgentWatch.ico"/>
+  <Property Id="ARPNOMODIFY" Value="1"/>
+  <Property Id="MSIRESTARTMANAGERCONTROL" Value="DisableShutdown"/>
+  <Property Id="MsiLogging" Value="iwearmo"/>
+  <Property Id="DOTNET48"><RegistrySearch Id="FrameworkRelease" Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Name="Release" Type="raw" Win64="yes"/></Property>
+  <Condition Message="AgentWatch requires 64-bit Windows and .NET Framework 4.8 or later.">Installed OR (VersionNT64 AND DOTNET48 &gt;= "#528040")</Condition>
+  <Directory Id="TARGETDIR" Name="SourceDir">
+   <Directory Id="LocalAppDataFolder">
+    <Directory Id="DATAPARENT" Name="tesh.digital">
+     <Directory Id="DATADIR" Name="AgentWatch">
+      <Directory Id="INSTALLFOLDER" Name="app">
+       <Component Id="Binary" Guid="AF6BE243-B8BD-4337-A633-1E84A2AC7E80" Win64="yes">
+        <File Id="CompanionExe" Source="build\AgentWatch.exe"/>
+        <File Id="Guide" Source="docs\Setup.html"/>
+        <File Id="Privacy" Source="docs\Privacy.html"/>
+        <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="AgentWatch Companion" Description="Open AgentWatch settings" Target="[#CompanionExe]" WorkingDirectory="INSTALLFOLDER" Icon="AgentWatch.ico"/>
+        <RegistryValue Root="HKCU" Key="Software\tesh.digital\AgentWatch" Name="Version" Type="string" Value="[ProductVersion]" KeyPath="yes"/>
+        <RemoveFolder Id="InstallDirOut" Directory="INSTALLFOLDER" On="uninstall"/>
+       </Component>
+      </Directory>
+     </Directory>
+    </Directory>
+   </Directory>
+   <Directory Id="StartupFolder"/>
+   <Directory Id="ProgramMenuFolder">
+    <Component Id="Shortcuts" Guid="70AF0996-83DE-48A6-B192-60E3006FE591" Win64="yes">
+     <RegistryValue Root="HKCU" Key="Software\tesh.digital\AgentWatch" Name="StartMenu" Type="integer" Value="1" KeyPath="yes"/>
+     <RemoveFile Id="AutoStart" Directory="StartupFolder" Name="tesh.digital AgentWatch.lnk" On="uninstall"/>
+     <RemoveFile Id="Status" Directory="DATADIR" Name="status.json" On="uninstall"/>
+     <RemoveFile Id="Preferences" Directory="DATADIR" Name="settings.json" On="uninstall"/>
+     <RemoveFolder Id="DataOut" Directory="DATADIR" On="uninstall"/>
+     <RemoveFolder Id="DataParentOut" Directory="DATAPARENT" On="uninstall"/>
+    </Component>
+   </Directory>
+  </Directory>
+  <Feature Id="App" Title="AgentWatch Companion" Level="1">
+   <ComponentRef Id="Binary"/><ComponentRef Id="Shortcuts"/>
+  </Feature>
+  <UI>
+   <UIRef Id="WixUI_Common"/>
+   <TextStyle Id="Normal" FaceName="Segoe UI" Size="9"/>
+   <TextStyle Id="TitleStyle" FaceName="Segoe UI" Size="16" Bold="yes"/>
+   <TextStyle Id="WixUI_Font_Title" FaceName="Segoe UI" Size="9" Bold="yes"/>
+   <TextStyle Id="WixUI_Font_Bigger" FaceName="Segoe UI" Size="12" Bold="yes"/>
+   <TextStyle Id="WixUI_Font_Normal" FaceName="Segoe UI" Size="9"/>
+   <Property Id="DefaultUIFont" Value="Normal"/>
+   <DialogRef Id="ProgressDlg"/>
+   <DialogRef Id="ErrorDlg"/>
+   <DialogRef Id="FilesInUse"/>
+   <DialogRef Id="MsiRMFilesInUse"/>
+   <DialogRef Id="FatalError"/>
+   <DialogRef Id="UserExit"/>
+   <Dialog Id="SetupDlg" Width="370" Height="244" Title="AgentWatch Companion">
+    <Control Id="Title" Type="Text" X="20" Y="17" Width="330" Height="32" Text="{\TitleStyle}AgentWatch Companion"/>
+    <Control Id="By" Type="Text" X="21" Y="54" Width="330" Height="22" Text="tesh.digital    /    Windows x64    /    [ProductVersion]"/>
+    <Control Id="Detail" Type="Text" X="21" Y="81" Width="325" Height="95" Text="Install the free local companion for the AgentWatch iCUE widget for this Windows account. After setup, open AgentWatch Companion from Start and try sample chats or enable local activity. Chat titles, chat links and starting at sign-in are optional. Quit an older version before upgrading."/>
+    <Control Id="Line" Type="Line" X="0" Y="192" Width="370" Height="1"/>
+    <Control Id="Install" Type="PushButton" X="188" Y="206" Width="79" Height="23" Default="yes" Text="Install">
+      <Publish Event="EndDialog" Value="Return">1</Publish>
+    </Control>
+    <Control Id="Cancel" Type="PushButton" X="274" Y="206" Width="76" Height="23" Cancel="yes" Text="Cancel">
+      <Publish Event="EndDialog" Value="Exit">1</Publish>
+    </Control>
+   </Dialog>
+   <Dialog Id="FinishDlg" Width="370" Height="186" Title="AgentWatch Companion">
+    <Control Id="Title" Type="Text" X="20" Y="19" Width="330" Height="32" Text="{\TitleStyle}Setup complete"/>
+    <Control Id="Next" Type="Text" X="21" Y="60" Width="325" Height="66" Text="Open AgentWatch Companion from Start. Choose a data source, then select Save and run in tray. Add the separate AgentWatch widget in iCUE and allow access to its status file.">
+     <Condition Action="hide">REMOVE~="ALL"</Condition>
+    </Control>
+    <Control Id="Gone" Type="Text" X="21" Y="60" Width="325" Height="66" Text="The companion was removed. The widget can be removed separately in iCUE.">
+     <Condition Action="hide">NOT (REMOVE~="ALL")</Condition>
+    </Control>
+    <Control Id="Done" Type="PushButton" X="274" Y="141" Width="76" Height="23" Default="yes" Cancel="yes" Text="Finish">
+     <Publish Event="EndDialog" Value="Return">1</Publish>
+    </Control>
+   </Dialog>
+   <AdminUISequence>
+    <Show Dialog="ProgressDlg" Before="ExecuteAction">1</Show>
+    <Show Dialog="FinishDlg" OnExit="success">1</Show>
+    <Show Dialog="FatalError" OnExit="error">1</Show>
+    <Show Dialog="UserExit" OnExit="cancel">1</Show>
+   </AdminUISequence>
+   <InstallUISequence>
+    <Show Dialog="SetupDlg" Before="ProgressDlg">NOT Installed</Show>
+    <Show Dialog="ProgressDlg" Before="ExecuteAction">1</Show>
+    <Show Dialog="FinishDlg" OnExit="success">1</Show>
+    <Show Dialog="FatalError" OnExit="error">1</Show>
+    <Show Dialog="UserExit" OnExit="cancel">1</Show>
+   </InstallUISequence>
+  </UI>
+ </Product>
+</Wix>
+

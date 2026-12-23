@@ -2,15 +2,15 @@
 
 See which local Codex chats are working, queued, unread or finished today on your CORSAIR XENEON EDGE. AgentWatch Companion runs in the Windows notification area and passes a small activity summary to the separate AgentWatch iCUE widget.
 
-**Windows x64 · Free companion · Preview 0.9.0**  
-[Download the Windows installer](https://github.com/JTSG1/AgentWatchCompanion/releases/download/v0.9.0-preview/AgentWatch-Companion-x64.msi) · [Release notes and checksum](https://github.com/JTSG1/AgentWatchCompanion/releases/tag/v0.9.0-preview) · [Setup guide](SETUP.md) · [Privacy](PRIVACY.md)
+**Windows x64 · Free companion · Version 0.9.1**  
+[Standalone EXE](https://github.com/JTSG1/AgentWatchCompanion/releases/download/v0.9.1/AgentWatch.exe) · [Windows installer](https://github.com/JTSG1/AgentWatchCompanion/releases/download/v0.9.1/AgentWatch-Companion-x64.msi) · [Release notes and checksum](https://github.com/JTSG1/AgentWatchCompanion/releases/tag/v0.9.1) · [Setup guide](SETUP.md) · [Privacy](PRIVACY.md)
 
 > [!IMPORTANT]
-> This preview is unsigned. Windows may show an unknown publisher. If you require a verified publisher, wait for a signed build. The separate AgentWatch widget is required to see the display on the EDGE.
+> Both downloads are unsigned. Choose one. The EXE runs directly, while the MSI adds a Start menu entry. Windows may show an unknown publisher. If you require a verified publisher, wait for a signed build. The separate AgentWatch widget is required to see the display on the EDGE.
 
 ## Start with sample chats
 
-1. Install `AgentWatch-Companion-x64.msi` and open **AgentWatch Companion** from Start.
+1. Run `AgentWatch.exe` from a permanent folder, or install the MSI and open **AgentWatch Companion** from Start.
 2. Leave **Try sample chats** selected and choose **Save and run in tray**.
 3. Add AgentWatch in iCUE and allow it to read the companion’s `status.json` file. The widget should show **Demo**.
 
@@ -28,6 +28,23 @@ The companion needs no AgentWatch account or API key. It reads local activity me
 
 Start with [troubleshooting](SETUP.md#troubleshooting). For a reproducible problem, [open an issue](https://github.com/JTSG1/AgentWatchCompanion/issues) with the version numbers and the status you see. Issues are public. Leave out chat titles, chat IDs, local files and screenshots containing personal information.
 
-This repository contains user guides and Windows downloads. GitHub’s automatically generated source archives contain the guides only.
+## Build the companion
+
+Use 64-bit Windows with PowerShell 7, .NET Framework 4.8 and Node.js 24. The build uses the Windows C# compiler. Node runs the synthetic SQLite tests only.
+
+```powershell
+.\Build.ps1 -ExeOnly
+```
+
+To also build the MSI, fetch the pinned WiX 3.14.1 package and run the full build.
+
+```powershell
+.\tools\Prepare-Wix.ps1
+.\Build.ps1
+```
+
+The full build checks activity parsing, privacy defaults, embedded guides and the files extracted from the MSI. Outputs and checksums go into `dist`. The tests use generated records. No local Codex installation is needed to build.
+
+This repository covers the Windows companion. The AgentWatch iCUE widget is distributed separately.
 
 Independent software by **tesh.digital**. Unaffiliated with OpenAI, CORSAIR and Elgato.

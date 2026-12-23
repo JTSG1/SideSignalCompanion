@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Setup guide](SETUP.md)
 
-This guide covers AgentWatch Companion 0.9.0 for Windows and the separate AgentWatch 0.9.1 iCUE widget by tesh.digital.
+This guide covers AgentWatch Companion 0.9.1 for Windows and the separate AgentWatch 0.9.1 iCUE widget by tesh.digital.
 
 ## What stays on this PC
 
@@ -19,14 +19,14 @@ Two choices are off by default and work independently.
 - **Titles** add up to 72 characters per chat to the summary. A title may contain part of a prompt. Anyone looking at the display may see it.
 - **Chat IDs** include identifiers in the summary for tap-to-open links. When you tap a live row, the widget passes the selected ID to iCUE and Windows for the registered Codex link handler. With this option off, the companion still uses identifiers internally to match records across databases.
 
-Preferences are stored in `settings.json` in the same folder. Other programs with access to these files can read them. Enabling startup adds a shortcut to the current user's Windows Startup folder.
+Preferences are stored in `settings.json` in the same folder. When you open help in the standalone EXE, the app writes its two bundled HTML pages to a `Guides` subfolder there. Other programs with access to these files can read them. Enabling startup adds a shortcut to the current user's Windows Startup folder.
 
 ## How to limit or clear activity
 
 - The **eye** button hides titles on the display. To remove titles or IDs from future summaries, disable the corresponding option in the companion and save.
 - **Pause and clear** stops activity reads and replaces the current summary with a paused marker.
 - **Exit AgentWatch** normally writes an offline marker. A crash or failed write can leave the previous summary on disk.
-- After exiting, you can delete `status.json` and `settings.json` from the folder above. Uninstalling the companion through Windows removes these files and its startup shortcut. Your Codex history is separate.
+- After exiting, you can delete `status.json` and `settings.json` from the folder above. Uninstalling the companion through Windows removes these files and its startup shortcut. For the standalone version, disable startup before exiting and remove the EXE and the optional `Guides` folder yourself. Your Codex history is separate.
 
 ## Downloads and support
 

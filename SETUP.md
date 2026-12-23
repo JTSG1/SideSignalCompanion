@@ -1,22 +1,25 @@
 # Set up AgentWatch Companion
 
-[Overview](README.md) · [Privacy](PRIVACY.md) · [Windows preview](https://github.com/JTSG1/AgentWatchCompanion/releases/tag/v0.9.0-preview)
+[Overview](README.md) · [Privacy](PRIVACY.md) · [Windows release](https://github.com/JTSG1/AgentWatchCompanion/releases/tag/v0.9.1)
 
-The Windows companion supplies data to a separate AgentWatch iCUE widget. This guide covers Companion 0.9.0 and widget 0.9.1. They have independent version numbers.
+The Windows companion supplies data to a separate AgentWatch iCUE widget. This guide covers Companion 0.9.1 and widget 0.9.1. They have independent version numbers.
 
 ## Install the Windows app
 
-1. Download [AgentWatch-Companion-x64.msi](https://github.com/JTSG1/AgentWatchCompanion/releases/download/v0.9.0-preview/AgentWatch-Companion-x64.msi) from the preview release. The installer and application are unsigned. If you need a signed publisher, wait for a signed build.
-2. Install it under the same Windows account you use for Codex and iCUE. From **Start**, open **AgentWatch Companion**.
-3. Choose **Try sample chats** and **Save and run in tray**. This mode uses fictional activity and leaves your Codex history alone.
+Choose one of the following downloads. The installer and application are unsigned. If you need a verified publisher, wait for a signed build.
 
-To check the download, run this command from the folder containing the installer in PowerShell.
+- [AgentWatch.exe](https://github.com/JTSG1/AgentWatchCompanion/releases/download/v0.9.1/AgentWatch.exe) runs directly. Place it in a permanent folder before enabling automatic startup. Like the installed version, it saves preferences and activity in your Windows profile.
+- [AgentWatch-Companion-x64.msi](https://github.com/JTSG1/AgentWatchCompanion/releases/download/v0.9.1/AgentWatch-Companion-x64.msi) installs for your Windows account. Open **AgentWatch Companion** from **Start**.
+
+Use the same account as Codex and iCUE. Choose **Try sample chats** and **Save and run in tray**. This mode uses fictional activity and leaves your Codex history alone.
+
+To check the download, run this command from the folder containing the download in PowerShell. Replace the filename with `AgentWatch.exe` if you chose the standalone version.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\AgentWatch-Companion-x64.msi'
 ```
 
-The expected SHA-256 is `57c927b387f1d8f03fccfe111787034a15ab07c548864a79b8138b9e38f580af`. If it differs, do not run the file. A matching checksum identifies the published build but does not verify the publisher.
+Compare the result to the matching line in [SHA256SUMS.txt](https://github.com/JTSG1/AgentWatchCompanion/releases/download/v0.9.1/SHA256SUMS.txt). If it differs, do not run the file. A matching checksum identifies the published build but does not verify the publisher.
 
 ## Connect the display
 
@@ -53,7 +56,7 @@ A chat can appear in more than one count.
 
 | What you see | What to check |
 | --- | --- |
-| Offline | Open the companion from Start, save your settings and check the file permission in iCUE. |
+| Offline | Run the companion again, save your settings and check the file permission in iCUE. |
 | Demo after setup | Select local activity in the companion and save. Check that iCUE can read the summary. |
 | No local history | Use the same Windows account for both apps. Check that Codex uses its default data folder and has a chat. |
 | Codex format changed | Look for a compatible companion release. Leave the Codex database files unchanged. |
@@ -63,4 +66,4 @@ A chat can appear in more than one count.
 
 Choose **Pause and clear** in the tray menu to stop activity reads and replace the summary with a paused marker. To resume, choose a data source in **Settings** and save again.
 
-Before an update or removal, choose **Exit AgentWatch**. Use **Windows Settings → Apps → Installed apps → AgentWatch Companion** to uninstall. Remove the widget separately in iCUE. Check your data and startup choices after an upgrade because they may reset.
+Before an update or removal, choose **Exit AgentWatch**. For the standalone version, first disable automatic startup before exiting. You can then remove the EXE and clear the [local data](PRIVACY.md). For the MSI, use **Windows Settings → Apps → Installed apps → AgentWatch Companion** to uninstall. Remove the widget separately in iCUE. Check your data and startup choices after an upgrade because they may reset.

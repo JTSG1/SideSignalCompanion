@@ -1,0 +1,41 @@
+name: Build and release Windows companion
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: companion-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.repository == 'JTSG1/AgentWatchCompanion'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build and check the Windows downloads
+        shell: pwsh
+        run: |
+          ./tools/Prepare-Wix.ps1
+          ./Build.ps1
+      - name: Tag the tested commit and publish both downloads
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = (Get-Content -Raw VERSION).Trim()
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version' }
+          gh release create "v$v" dist/AgentWatch.exe dist/AgentWatch-Companion-x64.msi dist/SHA256SUMS.txt --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --title "AgentWatch Companion $v" --notes-file Release.md --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }
